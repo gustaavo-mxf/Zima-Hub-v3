@@ -1,0 +1,44 @@
+name: Android APK — Zima Hub V3
+on:
+  workflow_dispatch:
+    inputs:
+      audio_atrac:
+        description: 'Incluir decodificador ATRAC (FFmpegKit)'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Testar núcleo Java
+        run: bash tests/run-tests.sh
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compilar APK
+        env:
+          ATRAC: ${{ inputs.audio_atrac }}
+        run: |
+          if [ "$ATRAC" = "false" ]; then
+            gradle :app:assembleDebug -PsemAudioAtrac --stacktrace
+          else
+            gradle :app:assembleDebug --stacktrace
+          fi
+      - name: Verificar assinatura e nomear APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ZimaHub-v3.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZimaHub-v3-apk-debug
+          path: ZimaHub-v3.apk
+          if-no-files-found: error
