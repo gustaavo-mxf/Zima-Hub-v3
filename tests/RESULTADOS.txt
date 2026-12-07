@@ -1,0 +1,20 @@
+PASS PSP ISO icon/banner/audio
+PASS PSP CSO icon/banner/audio
+PASS PSP PBP icon/banner/audio
+PASS GameCube GCM RGB5A3 banner
+PASS GameCube GCZ RGB5A3 banner
+PASS invalid image rejected
+PASS extensions normalized and deduplicated
+PASS case insensitive final extension
+PASS extensionless files ignored
+PASS PPSSPP Gold uses data URI
+PASS Dolphin adapter
+PASS DuckStation adapter
+PASS AetherSX2 / NetherSX2 adapter
+PASS Turnip adapter component
+PASS Redream / Flycast URI adapters
+PASS special integrations excluded
+PASS unknown uses generic intent discovery
+PASS Java syntax parse (not Android API typecheck)
+PASS XML AndroidManifest.xml, styles.xml, ic_zima.xml
+NOT RUN: Android Gradle compilation, APK signing, emulator runtime and visual validation (SDK/device unavailable; download blocked by DNS).

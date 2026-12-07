@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.zimahub.launcher'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.zimahub.launcher'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// Optional software ATRAC3/ATRAC3plus decoding for PSP SND0.AT3.
+// The Android Studio / Gradle build includes this library; the SDK-only build does not.
+dependencies {
+    if (!project.hasProperty('semAudioAtrac')) {
+        implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-min:8.1.7'
+    }
+}
