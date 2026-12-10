@@ -1,0 +1,66 @@
+Zima Hub V3 — perfis de formatos e arquivos compactados
+61 verificações Java aprovadas (JDK local, --release 8).
+
+PASS PSP ISO icon/banner/audio
+PASS PSP CSO icon/banner/audio
+PASS PSP PBP icon/banner/audio
+PASS GameCube GCM RGB5A3 banner
+PASS GameCube GCZ RGB5A3 banner
+PASS PSP ISO accepted only by PSP profile
+PASS GameCube ISO accepted only by Dolphin profile
+PASS Wii disc header accepted
+PASS PSP CSO validation
+PASS CSO v1 with incorrect header size
+PASS Legacy CSO v1 icon/banner/audio
+PASS CSO v0 with empty header size
+PASS Compressed non-PSP disc still rejected
+PASS Unsupported CSO v2 remains rejected
+PASS GCZ validation
+PASS invalid ISO excluded from both
+PASS MIPS ELF accepted on PSP, rejected on Dolphin
+PASS PowerPC ELF accepted on Dolphin, rejected on PSP
+PASS encrypted PRX signature
+PASS ZIP and RAR signatures accepted: -1
+PASS ZIP and RAR signatures accepted: 0
+PASS ZIP and RAR signatures accepted: 1
+PASS invalid archive signatures rejected
+PASS other profiles reject identified PSP and GC ISO
+PASS PS1 executable signature checked
+PASS invalid image rejected
+PASS automatic PSP and Gold count as same family
+PASS PSP and Dolphin distinct
+PASS reserved names reject swapped emulators
+PASS Dolphin extension restrictions
+PASS PSP extension restrictions
+PASS extensions normalized and deduplicated
+PASS case insensitive final extension
+PASS extensionless files ignored
+PASS PPSSPP Gold uses data URI
+PASS Dolphin adapter
+PASS DuckStation adapter
+PASS AetherSX2 / NetherSX2 adapter
+PASS Turnip adapter component
+PASS Redream / Flycast URI adapters
+PASS special integrations excluded
+PASS unknown uses generic intent discovery
+PASS archives allowed: org.ppsspp.ppsspp
+PASS archives allowed: org.ppsspp.ppssppgold
+PASS archives allowed: org.ppsspp.ppsspplegacy
+PASS archives allowed: org.dolphinemu.dolphinemu
+PASS archives allowed: com.github.stenzek.duckstation
+PASS archives allowed: xyz.aethersx2.android
+PASS archives allowed: xyz.aethersx2.custom
+PASS archives allowed: xyz.aethersx2.tturnip
+PASS archives allowed: xyz.aethersx2.cturnip
+PASS archives allowed: io.recompiled.redream
+PASS archives allowed: com.flycast.emulator
+PASS saved PSP profile upgraded automatically
+PASS PSP rejects other extensions
+PASS Dolphin whitelist
+PASS PS1 whitelist
+PASS PS2 whitelist
+PASS Dreamcast whitelists
+PASS legacy generic profile preserves custom extensions and adds archives
+PASS saved incompatible extensions replaced by known whitelist
+
+Limites: validação de assinaturas/cabeçalhos não comprova o conteúdo integral nem inicialização pelo emulador. ZIP/RAR são encaminhados sem extração; o emulador pode exigir extração manual. CSO v2 não é suportado pelo leitor nem pelo PPSSPP consultado. Sem compilação Android ou teste em dispositivo.
